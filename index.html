@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belchior — 50 anos do Coração Selvagem · 4 projetos gráficos</title>
+<meta name="description" content="Site-defesa dos quatro projetos gráficos do livro Belchior – 50 anos do Coração Selvagem (Editora Revista Sarau, 2027), com o disco de 1977 tocando na vitrola.">
+<meta property="og:title" content="Belchior — 50 anos do Coração Selvagem">
+<meta property="og:description" content="Quatro caminhos de capa e miolo. Ouça o disco e folheie os livros.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#120A0D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Anton&family=Alfa+Slab+One&family=Big+Shoulders+Display:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="bar"></div>
+<header id="top"><a class="brand" href="#inicio">Belchior <em>Coração Selvagem</em></a>
+<nav aria-label="Seções"><a href="#vitrola">Vitrola</a><a href="#s-antecedentes">Pesquisa</a><a href="#s-a">A</a><a href="#s-b">B</a><a href="#s-c">C</a><a href="#s-d">D</a><a href="#s-comparativo">Comparativo</a><a href="#s-recomendacao">Recomendação</a></nav></header>
+
+<section class="hero" id="inicio">
+ <div class="grid" style="gap:28px;position:relative;z-index:2">
+  <div class="mono kicker rv">Proposta de projeto gráfico para a Editora Revista Sarau, 2027</div>
+  <h1 aria-label="Belchior, 50 anos de Coração Selvagem"><span data-split>Belchior</span><em class="rv d2">50 anos de Coração Selvagem</em></h1>
+  <p class="lede rv d2">Quatro caminhos de projeto gráfico, capa e miolo para o livro de artigos e cartas organizado por Nonato Nogueira. Ponha o disco de 1977 para tocar e folheie cada livro.</p>
+  <div class="controls rv d3"><button class="btn big" id="heroPlay" aria-label="Tocar o disco"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><span id="heroLbl" style="color:var(--muted);font-size:15px">Tocar Coração Selvagem (1977)</span><button class="btn" id="flip" aria-label="Virar o disco"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 1 7.7 5.8l1.8-.9-1.2 4.6-4.3-2 1.9-.9A6 6 0 0 0 6.2 9.6L4.4 8.9A8 8 0 0 1 12 4zm-7.7 6.5 4.3 2-1.9.9a6 6 0 0 0 11.1 1L19.6 15a8 8 0 0 1-15.3-.6l-1.8.9z"/></svg>Virar para o lado <span id="sideLbl">B</span></button></div>
+  <div class="who mono rv d4"><span>14 × 21 cm, miolo em 1 cor, offset 75 g, de 117 a 150 páginas, 18 autores</span></div>
+ </div>
+ <div class="deck rv d1" id="deck" role="button" tabindex="0" aria-label="Vitrola: clique para tocar ou pausar">
+  <div class="halo"></div><canvas id="embers" aria-hidden="true"></canvas>
+  <div class="platter"></div>
+  <div class="flipper"><div class="record"><svg id="vinyl" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div><div class="sheen"></div></div>
+  <div class="arm"><svg id="armsvg" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div>
+  <div class="deckhint mono">clique no disco para tocar ou arraste a agulha</div>
+ </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="vitrola">
+ <div class="mono kicker rv">O disco inteiro, do lado A ao lado B</div>
+ <div class="player">
+  <div class="nowplaying rv">
+   <div class="np-title" id="npTitle"><small id="npNum">Faixa 01 · Lado A</small>Coração selvagem</div>
+   <div class="controls">
+    <button class="btn" id="prev" aria-label="Faixa anterior"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg></button>
+    <button class="btn big" id="play" aria-label="Tocar"><svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="btn" id="next" aria-label="Próxima faixa"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+   </div>
+   <div class="prog"><span id="tCur">0:00</span><div class="tr" id="track"><div class="fill" id="fill"></div></div><span id="tDur">4:45</span></div>
+   <div id="spwrap"><div id="sp"></div></div><p class="ytnote">Áudio pelo player oficial do Spotify. Logado no Spotify, o disco toca inteiro; sem login, o Spotify libera trechos de 30 segundos. A cada faixa a agulha muda de sulco. Você também pode arrastar a agulha até outro sulco ou virar o disco.</p>
+  </div>
+  <ul class="tracks rv d1" id="tracks"></ul>
+ </div>
+</section>
+<section id="s-antecedentes" data-t="Os 4 livros anteriores">
+<div class="mono kicker rv">Ponto de partida</div>
+<h2 class="rv d1">O que a série já fez de melhor</h2>
+<p class="lede rv d2">Analisamos os quatro livros anteriores da Sarau sobre Belchior. Em cada um, procuramos a melhor ideia e a melhor imagem, e o que deixar para trás.</p>
+<div class="grid g4">
+<div class="card rv"><div class="mono kicker">Vol. 1, 2025</div><h3 style="margin:10px 0">O envelope</h3><p><b>Ideia:</b> faixas de correio aéreo e selo com Belchior. O livro é uma carta.<br><b>Imagem:</b> pausas em vermelho com versos e a gravura da p. 112.<br><span style="color:var(--muted)">Deixar: limão + arco-íris, ilustração ingênua.</span></p></div>
+<div class="card rv d1"><div class="mono kicker">Vol. 2, 2025</div><h3 style="margin:10px 0">O vinil</h3><p><b>Ideia:</b> contracapa como disco, com os nomes dos autores em volta.<br><b>Imagem:</b> a gargalhada em close.<br><span style="color:var(--muted)">Deixar: Montserrat genérica, excesso de fontes, fotos empastadas.</span></p></div>
+<div class="card rv d2"><div class="mono kicker">Vol. 3, 2026</div><h3 style="margin:10px 0">O recorte</h3><p><b>Ideia:</b> papel rasgado entre foto e texto, que dá cara de arquivo.<br><b>Imagem:</b> Belchior jovem, de olhos fechados, ao violão.<br><span style="color:var(--muted)">Deixar: repete a tipografia do vol. 2.</span></p></div>
+<div class="card rv d3"><div class="mono kicker">Alucinação, 2026</div><h3 style="margin:10px 0">A lombada</h3><p><b>Ideia:</b> "belchior" enorme, em caixa-baixa, na vertical.<br><b>Imagem:</b> retrato pintado e multicolorido.<br><span style="color:var(--muted)">Deixar: cursiva + sans + cor sem sistema.</span></p></div>
+</div>
+<p class="rv" style="font-size:20px"><b>Síntese:</b> as melhores ideias são <b>objetos</b> (envelope, disco, recorte, lombada) e as melhores imagens são o <b>rosto</b> e o <b>gesto</b>. Falta um sistema: nenhum livro conversa com o anterior.</p>
+</section>
+
+<section id="s-disco" data-t="O disco de 1977">
+<div class="mono kicker rv">A fonte</div>
+<h2 class="rv d1">Coração Selvagem, 1977</h2>
+<div class="grid g3" style="align-items:start">
+<figure class="rv"><img class="refimg" src="img/ref-lp-capa.jpg" alt="Capa do LP Coração Selvagem: retrato de Belchior com halo magenta"><figcaption>Capa: retrato com luz magenta e o letreiro condensado BELCHIOR. Foto de Sebastião Barbosa, Warner/WEA.</figcaption></figure>
+<figure class="rv d1"><img class="refimg" src="img/ref-lp-contracapa.jpg" alt="Contracapa do LP: quadrado carmim com pinceladas pretas"><figcaption>Contracapa: quadrado carmim em moldura preta, gesto em pincel e o escorpião ao lado das faixas.</figcaption></figure>
+<figure class="rv d2"><img class="refimg" src="img/ref-lp-encarte.jpg" alt="Encarte aberto do LP com letras em colunas e o nome espelhado"><figcaption>Encarte (gatefold): carmim, letras em colunas e o nome espelhado nas duas faces.</figcaption></figure>
+</div>
+<div class="rv"><div class="mono kicker" style="margin-bottom:12px">Paleta amostrada das fotos do LP original (Python/Pillow)</div>
+<div class="grid g5">
+<div class="sw" style="background:#140A0E;outline:1px solid var(--line)"><span>noite #140A0E</span></div>
+<div class="sw" style="background:#C62A47"><span>contracapa #C62A47</span></div>
+<div class="sw" style="background:#B3264D"><span>encarte #B3264D</span></div>
+<div class="sw" style="background:#E58399"><span>halo #E58399</span></div>
+<div class="sw" style="background:#C9764D"><span>pele #C9764D</span></div>
+</div></div>
+<p class="rv" style="color:var(--muted)">Regra adotada nos quatro caminhos: a paleta vive inteira na capa. No miolo em 1 cor, ela vira preto, retícula, gesto e tipografia. Os elementos do disco foram <b>reinterpretados</b> (gesto redesenhado, escorpião redesenhado), nunca copiados. A foto da capa e a arte da Warner exigem licença.</p>
+</section>
+
+<section id="s-conteudo" data-t="O conteúdo">
+<div class="mono kicker rv">A descoberta</div>
+<h2 class="rv d1">Um pequeno mapa do tempo</h2>
+<div class="stage">
+<div class="grid" style="gap:20px">
+<p class="lede rv">Os 18 artigos confirmados leem Belchior pelas suas <b>influências</b>, de Dante a Luiz Gonzaga. O livro é, na prática, um mapa de quem passou pelo coração selvagem. Uma das faixas do disco se chama, justamente, <i>Pequeno mapa do tempo</i>.</p>
+<p class="rv d1">Isso dá ao livro um recurso que nenhum volume anterior teve: o sumário como mapa, e cada texto aberto pela influência, além do autor. Os quatro caminhos usam essa descoberta, cada um à sua maneira.</p>
+</div>
+<svg id="map" class="rv" viewBox="0 0 560 460" role="img" aria-label="Mapa: Belchior ao centro ligado a 24 influências"></svg>
+</div>
+</section>
+
+<section id="s-sistema" data-t="O sistema da coleção">
+<div class="mono kicker rv">O que amarra a série</div>
+<h2 class="rv d1">Cinco constantes, quatro linguagens</h2>
+<div class="grid g5">
+<div class="card rv"><h4 class="mono kicker" style="margin:0 0 8px">Nome</h4>BELCHIOR sempre na mesma fonte e na mesma posição. O subtítulo muda a cada volume.</div>
+<div class="card rv d1"><h4 class="mono kicker" style="margin:0 0 8px">Lombada</h4>Leitura de baixo para cima, número no topo, selo Sarau no pé. Na estante, a série vira uma fileira.</div>
+<div class="card rv d2"><h4 class="mono kicker" style="margin:0 0 8px">Cor</h4>Cada volume tira a cor do disco que homenageia.</div>
+<div class="card rv d3"><h4 class="mono kicker" style="margin:0 0 8px">Miolo</h4>Uma serifa de texto + uma voz documental, a mesma grade, o bloco de biografia e as pausas com versos.</div>
+<div class="card rv d4"><h4 class="mono kicker" style="margin:0 0 8px">Contracapa</h4>Autores como lista de faixas, herança do vinil do vol. 2.</div>
+</div>
+</section>
+
+<!--PROJECTS-->
+
+<section id="s-comparativo" data-t="Comparativo">
+<div class="mono kicker rv">Lado a lado</div>
+<h2 class="rv d1">Comparativo</h2>
+<div class="tbl rv d2"><table>
+<thead><tr><th></th><th>A · Lado A / Lado B</th><th>B · Matriz</th><th>C · Pequeno mapa</th><th>D · Retrato</th></tr></thead>
+<tbody>
+<tr><td class="mono">Conceito</td><td>O livro é o LP</td><td>O gesto vira xilogravura</td><td>Dossiê de influências</td><td>O rosto, refinado</td></tr>
+<tr><td class="mono">Série</td><td>Continua e organiza</td><td>Liberdade (matriz como constante)</td><td>Continua a linha Cartas</td><td>Continua (retrato)</td></tr>
+<tr><td class="mono">Fidelidade ao disco</td><td class="dots"><i></i><i></i><i></i><i></i><i class="o"></i></td><td class="dots"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></td><td class="dots"><i></i><i></i><i></i><i></i><i class="o"></i></td><td class="dots"><i></i><i></i><i></i><i></i><i></i></td></tr>
+<tr><td class="mono">Autoralidade</td><td class="dots"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></td><td class="dots"><i></i><i></i><i></i><i></i><i></i></td><td class="dots"><i></i><i></i><i></i><i></i><i class="o"></i></td><td class="dots"><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i></td></tr>
+<tr><td class="mono">Miolo em 1 cor</td><td class="dots"><i></i><i></i><i></i><i></i><i class="o"></i></td><td class="dots"><i></i><i></i><i></i><i></i><i></i></td><td class="dots"><i></i><i></i><i></i><i></i><i class="o"></i></td><td class="dots"><i></i><i></i><i></i><i></i><i class="o"></i></td></tr>
+<tr><td class="mono">Risco de produção</td><td>Baixo</td><td>Médio (gravura real)</td><td>Baixo</td><td>Médio (foto de baixa resolução, direitos)</td></tr>
+<tr><td class="mono">Aprovação provável</td><td>Média</td><td>Média</td><td>Média-alta</td><td>Alta</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s-recomendacao" data-t="Recomendação">
+<div class="mono kicker rv">Defesa</div>
+<h2 class="rv d1">Recomendação</h2>
+<div class="grid g2">
+<div class="card rv"><h3 style="margin-bottom:10px">Para aprovar: D · Retrato</h3><p>Respeita o rascunho que a editora já escolheu e corrige o que ele tinha de frágil: tipografia, hierarquia, cor e qualidade da foto. A contracapa traz o disco de volta com o quadrado carmim em moldura preta. É o caminho com menos atrito.</p></div>
+<div class="card rv d1"><h3 style="margin-bottom:10px">Para marcar a série: B · Matriz</h3><p>É o mais autoral e o que melhor se resolve em 1 cor. Uma gravura talhada de verdade por um artista cearense daria ao livro valor de objeto, e a série uma assinatura.</p></div>
+</div>
+<p class="lede rv d2"><b>Caminho híbrido possível:</b> capa D, com o retrato em tritom, e miolo B (ou C), com as matrizes ou o mapa de influências na navegação. O rosto vende o livro; o miolo dá a ele uma identidade própria.</p>
+</section>
+
+<section id="s-processo" data-t="Processo e ferramentas">
+<div class="mono kicker rv">Como foi feito</div>
+<h2 class="rv d1">Processo e ferramentas</h2>
+<div class="grid g3">
+<div class="card rv"><h4 class="mono kicker" style="margin:0 0 8px">Pesquisa</h4>Fotos dos vols. 1 e 2 (capa e miolo), busca dos livros de 2026 e da chamada de textos da Sarau, fotos do LP original e créditos (Discogs, imprensa do Ceará).</div>
+<div class="card rv d1"><h4 class="mono kicker" style="margin:0 0 8px">Cor</h4>Amostragem das cores nas fotos do LP com Python + Pillow: média de áreas da contracapa, do encarte e do halo.</div>
+<div class="card rv d2"><h4 class="mono kicker" style="margin:0 0 8px">Foto do caminho D</h4>Recorte acima do texto do rascunho, redução de ruído de JPEG, ampliação Lanczos de 1,72× (1724 px = 146 mm a 300 dpi), nitidez controlada, mapa de gradiente em 5 tons e grão fino. Feito com Pillow + NumPy.</div>
+<div class="card rv"><h4 class="mono kicker" style="margin:0 0 8px">Pranchas</h4>Sistema, capa aberta e três espelhos de miolo por caminho, desenhados em escala (3,5 px/mm) no canvas de design do Claude.</div>
+<div class="card rv d1"><h4 class="mono kicker" style="margin:0 0 8px">Arquivos finais</h4>Capas e miolos em tamanho real, com 3 mm de sangria, exportados em PDF vetorial pelo Chrome (texto vivo, fontes embutidas). Há também SVG e versões abertas no Affinity.</div>
+<div class="card rv d2"><h4 class="mono kicker" style="margin:0 0 8px">Fontes (todas livres, Google Fonts)</h4><span class="tag">Anton</span><span class="tag">Source Serif 4</span><span class="tag">IBM Plex Mono</span><span class="tag">Alfa Slab One</span><span class="tag">Literata</span><span class="tag">Courier Prime</span><span class="tag">Big Shoulders Display</span><span class="tag">Newsreader</span><span class="tag">Fraunces</span><span class="tag">Crimson Pro</span><span class="tag">Instrument Sans</span></div>
+</div>
+</section>
+
+<section id="s-proximos" data-t="Próximos passos">
+<div class="mono kicker rv">Daqui para frente</div>
+<h2 class="rv d1">Próximos passos</h2>
+<div class="grid g2">
+<div class="card rv"><ul style="margin:0;padding-left:18px">
+<li>Escolher um caminho (ou o híbrido) com a editora.</li>
+<li>Conseguir a foto original do retrato (ou um scan) e a licença de uso.</li>
+<li>Definir os versos das pausas com o organizador.</li>
+<li>Receber os textos finais, as minibiografias e as fotos dos autores.</li></ul></div>
+<div class="card rv d1"><ul style="margin:0;padding-left:18px">
+<li>Converter as cores para CMYK/Pantone e pedir prova de cor à LCR.</li>
+<li>Calcular a lombada exata com o papel e a paginação finais.</li>
+<li>Logo Sarau em vetor (o atual foi recortado do rascunho).</li>
+<li>No caminho B: encomendar a matriz a um xilogravurista.</li></ul></div>
+</div>
+</section>
+
+<footer>Referências: LP <i>Coração Selvagem</i> (Warner/WEA, 1977; prod. Marco Mazzola; foto Sebastião Barbosa, segundo o Discogs) · <i>Cartas para Belchior</i> vols. 1–3 e <i>Belchior: 50 anos de Alucinação</i> (Editora Revista Sarau, 2025–2026) · chamada "Belchior: 50 anos de Coração Selvagem (2027)", Revista Sarau · Discogs, Blog do Eliomar, O Povo, Noize, Enciclopédia Itaú Cultural. Textos dos miolos são exemplos; versos de Belchior não foram reproduzidos.</footer>
+<div id="mini" aria-label="Mini player"><div class="disc"></div><div class="mt" id="miniT">Coração selvagem<small>Belchior · 1977</small></div>
+<button class="btn" id="miniPrev" aria-label="Faixa anterior"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg></button>
+<button class="btn big" id="miniPlay" style="width:44px;height:44px" aria-label="Tocar ou pausar"><svg viewBox="0 0 24 24" id="miniIcon"><path d="M8 5v14l11-7z"/></svg></button>
+<button class="btn" id="miniNext" aria-label="Próxima faixa"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button></div>
+
+<div id="reader" role="dialog" aria-modal="true" aria-label="Leitor do livro em tela cheia">
+ <header><h3 id="rTitle">Projeto</h3>
+  <div class="tools">
+   <button class="btn" id="zOut" aria-label="Diminuir zoom">−</button><span class="zv" id="zVal">100%</span><button class="btn" id="zIn" aria-label="Aumentar zoom">+</button>
+   <button class="btn" id="zFit">Ajustar</button>
+   <button class="btn" id="rFull" aria-label="Tela cheia">⤢ Tela cheia</button>
+   <button class="btn" id="rClose" aria-label="Fechar">✕ Fechar</button>
+  </div></header>
+ <div id="rstage"><div id="rzoom"><div id="rbook"></div></div><div id="rpan"></div></div>
+ <footer><button class="btn" id="rPrev">Página anterior</button><span class="zv" id="rPage" style="min-width:140px">capa</span><button class="btn" id="rNext">Virar página</button></footer>
+ <p class="hint" style="text-align:center;margin:0 auto 10px">Arraste o canto da página ou use as setas do teclado. Para aproximar, use a roda do mouse, os botões + e − ou dê um duplo clique.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
